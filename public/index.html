@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Attention Atlas · Translation inspector</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><b>Attention Atlas</b><span>Translation inspector</span></header>
+<main><h1>Inside the translation</h1><p>Explore how a recurrent model distributes attention across an English instruction as it translates into French.</p>
+<form><label for="source">English instruction</label><div class="entry"><input id="source" maxlength="240" required value="move the red box to desk one"><button>Translate →</button></div>
+<details><summary>Supported vocabulary and examples</summary><p>Use the pattern “verb the color item to place number”.</p><div id="words"></div><select id="examples" aria-label="Load an example"><option value="">Choose an example</option><option>send the blue book to garage three</option><option>bring the yellow basket to office two</option></select></details></form>
+<p id="status" role="status"></p><section id="result" hidden><div class="translation"><small>French translation</small><h2 id="translation" lang="fr"></h2></div>
+<div class="panel"><div class="heading"><h2>Token alignment</h2><span>Single attention head</span></div><p>Columns show English input. Each French output row distributes 100% of its attention across those columns.</p><div class="scroll"><table id="grid" aria-label="Decoder attention weights"></table></div><div class="legend">0% <i></i> 100%</div><output id="detail" aria-live="polite"></output></div></section></main>
+<script src="/app.js" defer></script></body></html>
